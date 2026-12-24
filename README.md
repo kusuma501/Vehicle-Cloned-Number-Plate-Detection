@@ -13,7 +13,7 @@ This project identifies possible cloned vehicle number plates using Artificial I
 - ResNet18
 - OpenCV
 - PyTorch
-- MySQL
+- SQLite
 - Streamlit
 
 ## Main Features
@@ -27,11 +27,9 @@ This project identifies possible cloned vehicle number plates using Artificial I
 ## How to Run
 1. Clone this repository.
 2. Install the required libraries.
-3. Configure the database.
+3. Configure the SQLite database.
 4. Add the required model weights.
 5. Run the application:
 
    python -m streamlit run app.py
 
-## Project Type
-Major Project - Phase II
