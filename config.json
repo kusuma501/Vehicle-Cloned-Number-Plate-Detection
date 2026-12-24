@@ -1,0 +1,37 @@
+{
+  "architectures": ["tf_efficientnetv2_s"],
+  "model_type": "timm-image-classification",
+  "library_name": "timm",
+  "pipeline_tag": "image-classification",
+  "task": "vehicle-body-type-classification",
+  "num_classes": 8,
+  "id2label": {
+    "0": "SUV",
+    "1": "VAN",
+    "2": "STATION_WAGON",
+    "3": "MICRO",
+    "4": "ACIK_TEKERLEKLI_F1_ARACLARI",
+    "5": "SEDAN",
+    "6": "HATCHBACK",
+    "7": "PICK_UP"
+  },
+  "label2id": {
+    "SUV": 0,
+    "VAN": 1,
+    "STATION_WAGON": 2,
+    "MICRO": 3,
+    "ACIK_TEKERLEKLI_F1_ARACLARI": 4,
+    "SEDAN": 5,
+    "HATCHBACK": 6,
+    "PICK_UP": 7
+  },
+  "timm_id": "tf_efficientnetv2_s",
+  "checkpoint_file": "model.safetensors",
+  "legacy_checkpoint_file": "efficientnetv2_s_best.pt",
+  "metadata_file": "metadata.json",
+  "preprocessor_config_file": "preprocessor_config.json",
+  "calibration_file": "calibration.json",
+  "temperature": 0.565484,
+  "image_size": 224,
+  "precision_policy": "fp32"
+}

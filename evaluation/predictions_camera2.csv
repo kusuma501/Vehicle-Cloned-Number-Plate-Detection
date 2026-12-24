@@ -1,0 +1,6 @@
+track_id,plate,vehicle_type,color,vehicle_confidence,timestamp,latitude,longitude
+47,KA01AB1234,Auto,white,0.0,2026-12-23 12:00:36,13.1,77.5963
+3,KA02CD5678,Car,black,0.0,2026-12-23 12:00:36,13.1,77.5963
+101,KA03EF9012,Auto,blue,0.0,2026-12-23 12:00:36,13.1,77.5963
+101,KA04GH3456,Car,red,0.0,2026-12-23 12:00:36,13.1,77.5963
+118,KA05JK7890,Car,silver,0.0,2026-12-23 12:00:36,13.1,77.5963

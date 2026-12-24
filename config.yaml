@@ -1,0 +1,87 @@
+# ============================================================
+# Vehicle Color Recognition — Training Configuration
+# ============================================================
+# All values here can be overridden via CLI arguments.
+# Image size is parametrizable: the input is assumed to be
+# already cropped to the car area.
+# ============================================================
+
+# --- Model ---
+model_name: "efficientnet_b4"
+num_classes: 14 # 15 original classes with beige+tan merged
+pretrained: true
+drop_rate: 0.4
+
+# --- Class merging ---
+# Map class folder names to canonical label names.
+# "tan" folder images get the label "beige".
+class_merge:
+  tan: "beige"
+
+# --- Data ---
+image_size: 380 # EfficientNet-B4 default; parametrizable
+dataset_dir: "dataset"
+annotation_errors_file: "annoterrors.txt.txt"
+num_workers: 4
+
+# --- Training (optimized for 6 GB VRAM) ---
+# Two-stage fine-tuning strategy:
+#   Stage 1 (stage1_epochs): backbone is frozen, only the head trains with
+#           a higher LR to avoid trashing pretrained weights.
+#   Stage 2 (stage2_epochs): full network unfreezes at lower LR for
+#           careful fine-tuning.
+# Set stage1_epochs: 0 to skip stage 1 and do single-stage training.
+stage1_epochs: 5
+stage1_lr: 0.001
+stage2_epochs: 25
+# Kept for single-stage backward-compat (ignored when stage1/stage2 are used)
+epochs: 30
+learning_rate: 0.0001
+weight_decay: 0.01
+optimizer: "adamw"
+scheduler: "cosine"
+# warmup_epochs applies to EACH stage's scheduler independently.
+# Keep it short (1) so stage 1 (5 epochs) is not mostly warmup.
+warmup_epochs: 1
+label_smoothing: 0.1
+
+# --- Batch / memory (6 GB VRAM @ 380×380 fp16 + grad-checkpointing) ---
+# Physical batch 8, accumulated over 4 steps → effective batch 32.
+# Lower batch_size to 4 and raise gradient_accumulation_steps to 8 if OOM.
+batch_size: 16
+gradient_accumulation_steps: 4
+
+# --- Class balancing ---
+# WeightedRandomSampler ensures rare classes (gold, silver) appear as
+# often as common ones in every batch.
+use_weighted_sampler: true
+# Inverse-frequency class weights in the loss function — penalises
+# mistakes on rare classes more heavily.
+use_class_weights: true
+
+# --- MixUp regularisation ---
+# Blends pairs of images and their labels, which discourages overconfident
+# predictions on the visually similar gold/silver/grey triplet.
+use_mixup: true
+mixup_alpha: 0.3
+
+# --- Test-time augmentation (evaluation only) ---
+# Average predictions over N augmented views to reduce variance.
+use_tta: false
+tta_n: 5
+
+# --- Memory optimization ---
+use_amp: true # mixed-precision (fp16)
+gradient_checkpointing: true # trade compute for memory
+
+# --- Output ---
+checkpoint_dir: "checkpoints"
+log_dir: "runs"
+output_dir: "outputs"
+
+# --- ONNX Export ---
+onnx_output: "outputs/vehicle_color_model.onnx"
+onnx_opset: 17
+
+# --- Seed ---
+seed: 42

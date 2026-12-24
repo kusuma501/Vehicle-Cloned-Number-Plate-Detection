@@ -1,0 +1,8 @@
+video1,video2,plate,expected_status
+video1	video2	plate	expected_status
+video3.mp4	video4.mp4	KA01AB1234	Clone
+video3.mp4	video4.mp4	KA02CD5678	Clone
+video3.mp4	video4.mp4	KA03EF9012	Clone
+video3.mp4	video4.mp4	KA04GH3456	Clone
+video3.mp4	video4.mp4	KA05JK7890	Clone
+video3.mp4	video4.mp4	KA06MN1919	Clone

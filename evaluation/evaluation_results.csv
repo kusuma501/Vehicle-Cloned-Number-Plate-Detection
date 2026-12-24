@@ -1,0 +1,4 @@
+camera,ground_truth_file,ground_truth_count,prediction_count,matched_count,plate_accuracy,plate_precision,plate_recall,plate_f1,vehicle_type_accuracy,color_accuracy,overall_accuracy,false_positives,missed_vehicles
+Camera 1 (video1),C:\Users\KUSUMA\Downloads\VehicleCloneDetection\VehicleCloneDetection\evaluation\ground_truth\video1.csv,6,6,6,100.0,100.0,100.0,100.0,100.0,100.0,100.0,0,0
+Camera 2 (video2),C:\Users\KUSUMA\Downloads\VehicleCloneDetection\VehicleCloneDetection\evaluation\ground_truth\video2.csv,5,5,5,100.0,100.0,100.0,100.0,60.0,100.0,86.67,0,0
+Combined,,11,11,11,100.0,100.0,100.0,100.0,81.82,100.0,93.94,0,0
